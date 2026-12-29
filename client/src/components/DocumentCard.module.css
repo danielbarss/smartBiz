@@ -1,0 +1,42 @@
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.docNumber {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+}
+
+.title {
+  margin: 4px 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+.text {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5563;
+}
