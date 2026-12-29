@@ -14,6 +14,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [dateFilter, setDateFilter] = useState('');
   const [deleteId, setDeleteId] = useState(null);
 
   // הוספת מסמך חדש (רק דרך setDocuments)
@@ -38,8 +39,9 @@ function App() {
 
       const matchesType = typeFilter === 'all' || doc.type === typeFilter;
       const matchesStatus = statusFilter === 'all' || doc.status === statusFilter;
+      const matchesDate = dateFilter === '' || doc.date === dateFilter;
 
-      return matchesSearch && matchesType && matchesStatus;
+      return matchesSearch && matchesType && matchesStatus && matchesDate;
     })
     .sort((a, b) => b.amount - a.amount);
 
@@ -56,6 +58,8 @@ function App() {
             onTypeChange={setTypeFilter}
             statusFilter={statusFilter}
             onStatusChange={setStatusFilter}
+            dateFilter={dateFilter}
+            onDateChange={setDateFilter}
           />
         </section>
 

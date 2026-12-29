@@ -1,6 +1,13 @@
 import styles from './Filters.module.css';
 
-export default function Filters({ typeFilter, onTypeChange, statusFilter, onStatusChange }) {
+export default function Filters({
+  typeFilter,
+  onTypeChange,
+  statusFilter,
+  onStatusChange,
+  dateFilter,
+  onDateChange,
+}) {
   return (
     <div className={styles.filters}>
       <select
@@ -23,6 +30,13 @@ export default function Filters({ typeFilter, onTypeChange, statusFilter, onStat
         <option value="pending">ממתין (pending)</option>
         <option value="overdue">באיחור (overdue)</option>
       </select>
+
+      <input
+        type="date"
+        className={styles.select}
+        value={dateFilter}
+        onChange={(e) => onDateChange(e.target.value)}
+      />
     </div>
   );
 }
