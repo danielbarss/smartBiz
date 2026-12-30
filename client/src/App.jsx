@@ -15,6 +15,7 @@ function App() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [dateFilter, setDateFilter] = useState('');
+  const [sortBy, setSortBy] = useState('amount'); // מיון: amount או title
   const [deleteId, setDeleteId] = useState(null);
 
   // הוספת מסמך חדש (רק דרך setDocuments)
@@ -28,22 +29,28 @@ function App() {
     setDeleteId(null);
   };
 
-  // סינון, חיפוש ומיון של המסמכים (לפי סכום מהגבוה לנמוך)
-  const sortedAndFilteredDocuments = documents
-    .filter((doc) => {
-      const query = searchTerm.toLowerCase();
-      const matchesSearch =
-        doc.title.toLowerCase().includes(query) ||
-        doc.clientOrVendor.toLowerCase().includes(query) ||
-        doc.docNumber.toLowerCase().includes(query);
+  // 1. סינון המסמכים (עם trim() להתעלמות מרווחים)
+  const filteredDocuments = documents.filter((doc) => {
+    const query = searchTerm.trim().toLowerCase();
+    const matchesSearch =
+      doc.title.toLowerCase().includes(query) ||
+      doc.clientOrVendor.toLowerCase().includes(query) ||
+      doc.docNumber.toLowerCase().includes(query);
 
-      const matchesType = typeFilter === 'all' || doc.type === typeFilter;
-      const matchesStatus = statusFilter === 'all' || doc.status === statusFilter;
-      const matchesDate = dateFilter === '' || doc.date === dateFilter;
+    const matchesType = typeFilter === 'all' || doc.type === typeFilter;
+    const matchesStatus = statusFilter === 'all' || doc.status === statusFilter;
+    const matchesDate = dateFilter === '' || doc.date === dateFilter;
 
-      return matchesSearch && matchesType && matchesStatus && matchesDate;
-    })
-    .sort((a, b) => b.amount - a.amount);
+    return matchesSearch && matchesType && matchesStatus && matchesDate;
+  });
+
+  // 2. מיון עותק של המערך המסונן (לא משנה את המערך המקורי)
+  const sortedAndFilteredDocuments = [...filteredDocuments].sort((a, b) => {
+    if (sortBy === 'title') {
+      return a.title.localeCompare(b.title, 'he');
+    }
+    return b.amount - a.amount; // מהסכום הגבוה לנמוך
+  });
 
   return (
     <div dir="rtl">
@@ -61,15 +68,30 @@ function App() {
             dateFilter={dateFilter}
             onDateChange={setDateFilter}
           />
+          {/* בחירת מיון */}
+          <label>
+            מיון לפי:{' '}
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="amount">לפי סכום (גבוה לנמוך)</option>
+              <option value="title">לפי שם</option>
+            </select>
+          </label>
         </section>
 
         <section>
           <h2>List</h2>
-          <p>סה"כ מסמכים מוצגים: {sortedAndFilteredDocuments.length}</p>
-          <DocumentList
-            documents={sortedAndFilteredDocuments}
-            onDeleteClick={(id) => setDeleteId(id)}
-          />
+          <p>
+            מוצגים {sortedAndFilteredDocuments.length} מתוך {documents.length}
+          </p>
+
+          {sortedAndFilteredDocuments.length === 0 ? (
+            <p>לא נמצאו מסמכים מתאימים.</p>
+          ) : (
+            <DocumentList
+              documents={sortedAndFilteredDocuments}
+              onDeleteClick={(id) => setDeleteId(id)}
+            />
+          )}
         </section>
 
         <section>
