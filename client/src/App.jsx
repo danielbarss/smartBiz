@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { initialDocuments } from './data/documents';
-import Header from './components/Header.jsx';
-import Footer from './components/Footer.jsx';
-import SearchInput from './components/SearchInput.jsx';
-import Filters from './components/Filters.jsx';
-import AddDocumentForm from './components/AddDocumentForm.jsx';
-import DocumentList from './components/DocumentList.jsx';
-import ConfirmBox from './components/ConfirmBox.jsx';
-import './App.css';
+import { useState } from "react";
+import { initialDocuments } from "./data/documents";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
+import SearchInput from "./components/SearchInput.jsx";
+import Filters from "./components/Filters.jsx";
+import AddDocumentForm from "./components/AddDocumentForm.jsx";
+import DocumentList from "./components/DocumentList.jsx";
+import ConfirmBox from "./components/ConfirmBox.jsx";
+import "./App.css";
 
 function App() {
   const [documents, setDocuments] = useState(initialDocuments);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [typeFilter, setTypeFilter] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [dateFilter, setDateFilter] = useState('');
-  const [sortBy, setSortBy] = useState('amount'); // מיון: amount או title
+  const [searchTerm, setSearchTerm] = useState("");
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [dateFilter, setDateFilter] = useState("");
+  const [sortBy, setSortBy] = useState("amount"); // מיון: amount או title
   const [deleteId, setDeleteId] = useState(null);
 
   // הוספת מסמך חדש (רק דרך setDocuments)
@@ -29,6 +29,15 @@ function App() {
     setDeleteId(null);
   };
 
+  // החלפת סטטוס מועדף (true / false) בלי לשנות את המערך/אובייקט המקורי
+  const handleToggleFavorite = (id) => {
+    setDocuments((prev) =>
+      prev.map((doc) =>
+        doc.id === id ? { ...doc, isFavorite: !doc.isFavorite } : doc,
+      ),
+    );
+  };
+
   // 1. סינון המסמכים (עם trim() להתעלמות מרווחים)
   const filteredDocuments = documents.filter((doc) => {
     const query = searchTerm.trim().toLowerCase();
@@ -37,17 +46,17 @@ function App() {
       doc.clientOrVendor.toLowerCase().includes(query) ||
       doc.docNumber.toLowerCase().includes(query);
 
-    const matchesType = typeFilter === 'all' || doc.type === typeFilter;
-    const matchesStatus = statusFilter === 'all' || doc.status === statusFilter;
-    const matchesDate = dateFilter === '' || doc.date === dateFilter;
+    const matchesType = typeFilter === "all" || doc.type === typeFilter;
+    const matchesStatus = statusFilter === "all" || doc.status === statusFilter;
+    const matchesDate = dateFilter === "" || doc.date === dateFilter;
 
     return matchesSearch && matchesType && matchesStatus && matchesDate;
   });
 
   // 2. מיון עותק של המערך המסונן (לא משנה את המערך המקורי)
   const sortedAndFilteredDocuments = [...filteredDocuments].sort((a, b) => {
-    if (sortBy === 'title') {
-      return a.title.localeCompare(b.title, 'he');
+    if (sortBy === "title") {
+      return a.title.localeCompare(b.title, "he");
     }
     return b.amount - a.amount; // מהסכום הגבוה לנמוך
   });
@@ -70,7 +79,7 @@ function App() {
           />
           {/* בחירת מיון */}
           <label>
-            מיון לפי:{' '}
+            מיון לפי:{" "}
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
               <option value="amount">לפי סכום (גבוה לנמוך)</option>
               <option value="title">לפי שם</option>
@@ -90,6 +99,7 @@ function App() {
             <DocumentList
               documents={sortedAndFilteredDocuments}
               onDeleteClick={(id) => setDeleteId(id)}
+              onToggleFavorite={handleToggleFavorite}
             />
           )}
         </section>

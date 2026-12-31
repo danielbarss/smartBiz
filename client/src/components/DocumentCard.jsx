@@ -1,9 +1,9 @@
 import Button from './Button.jsx';
 import styles from './DocumentCard.module.css';
 
-export default function DocumentCard({ doc, onDeleteClick }) {
+export default function DocumentCard({ doc, onDeleteClick, onToggleFavorite }) {
   return (
-    <div className={styles.card}>
+    <div className={`${styles.card} ${doc.isFavorite ? styles.favoriteCard : ''}`}>
       <div className={styles.top}>
         <span className={styles.docNumber}>{doc.docNumber}</span>
         <span className={styles.status}>{doc.status}</span>
@@ -16,9 +16,14 @@ export default function DocumentCard({ doc, onDeleteClick }) {
       <p className={styles.text}>
         <strong>תאריך:</strong> {doc.date} | <strong>פירעון:</strong> {doc.dueDate}
       </p>
-      <Button variant="danger" onClick={() => onDeleteClick(doc.id)}>
-        מחיקה
-      </Button>
+      <div style={{ display: 'flex', gap: '8px' }}>
+        <Button onClick={() => onToggleFavorite(doc.id)}>
+          {doc.isFavorite ? '★ מועדף' : '☆ סמן'}
+        </Button>
+        <Button variant="danger" onClick={() => onDeleteClick(doc.id)}>
+          מחיקה
+        </Button>
+      </div>
     </div>
   );
 }

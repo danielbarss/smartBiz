@@ -1,7 +1,7 @@
 import DocumentCard from './DocumentCard.jsx';
 import styles from './DocumentList.module.css';
 
-export default function DocumentList({ documents, onDeleteClick }) {
+export default function DocumentList({ documents, onDeleteClick, onToggleFavorite }) {
   if (documents.length === 0) {
     return <p className={styles.empty}>לא נמצאו מסמכים תואמים.</p>;
   }
@@ -9,7 +9,12 @@ export default function DocumentList({ documents, onDeleteClick }) {
   return (
     <div className={styles.list}>
       {documents.map((doc) => (
-        <DocumentCard key={doc.id} doc={doc} onDeleteClick={onDeleteClick} />
+        <DocumentCard
+          key={doc.id}
+          doc={doc}
+          onDeleteClick={onDeleteClick}
+          onToggleFavorite={onToggleFavorite}
+        />
       ))}
     </div>
   );

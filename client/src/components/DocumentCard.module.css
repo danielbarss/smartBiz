@@ -9,6 +9,11 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
+.favoriteCard {
+  border: 2px solid #f59e0b;
+  background-color: #fffbeb;
+}
+
 .top {
   display: flex;
   justify-content: space-between;
